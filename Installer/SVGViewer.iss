@@ -1,7 +1,8 @@
 #define AppName "SVGViewer"
 #define AppExeName "SVGViewer.exe"
 #define AppPublisher "© HN Software development - 2026"
-#define AppVersion GetVersionNumbersString("..\src\SVGViewer\bin\Publish\" + AppExeName)
+#define AppPublishFolder ".\Builds\Publish\"   
+#define AppVersion GetVersionNumbersString("..\Builds\Publish\" + AppExeName)
 
 [Setup]
 AppId={{F03368A6-429E-4683-910D-F1DB7F54B380}
@@ -20,7 +21,7 @@ DisableFinishedPage=yes
 DisableWelcomePage=yes
 AllowNoIcons=yes
 UsePreviousAppDir=no
-OutputDir=..\src\SVGViewer\bin\Installer
+OutputDir=..\Builds\Installer
 OutputBaseFilename=SVGViewerSetup-{#AppVersion}
 SetupIconFile=..\src\SVGViewer\Assets\appicon.ico
 UninstallDisplayIcon={app}\{#AppExeName}
@@ -44,7 +45,9 @@ AppCopyright={#AppPublisher}
 VersionInfoCopyright={#AppPublisher}
 
 [Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "dutch"; MessagesFile: "compiler:Languages\Dutch.isl"
+Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 
 [Messages]
 SetupAppTitle=SVGViewer installeren of bijwerken
@@ -62,7 +65,7 @@ Type: files; Name: "{app}\*.deps.json"
 Type: files; Name: "{app}\*.runtimeconfig.json"
 
 [Files]
-Source: "..\src\SVGViewer\bin\Publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\Builds\Publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\SVGViewer"; Filename: "{app}\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppExeName}"
@@ -112,7 +115,7 @@ procedure InitializeWizard;
 begin
   DownloadPage := CreateDownloadPage(
     'Vereiste onderdelen',
-    'De .NET 8 Desktop Runtime wordt gedownload en geÃ¯nstalleerd...',
+    'De .NET 8 Desktop Runtime wordt gedownload en geïnstalleerd...',
     @OnDownloadProgress);
 end;
 

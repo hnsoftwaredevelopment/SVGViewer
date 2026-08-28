@@ -21,6 +21,11 @@ German).
 - **Multilingual UI** — Dutch (default), English, German, switchable at runtime.
 - **In‑app help** — user guide opens in the currently selected language.
 - **Simple filemanagement** - rename, copy or move files from one directory to another on the selected drive, or to another drive when you have an open explorer window with that drive.
+- **Export to XAML resource** — right-click one SVG, a multi-selection, or a whole folder
+  and export it straight to a WPF `ResourceDictionary` (colored `DrawingImage` or
+  colorless `Geometry`/`GeometryGroup`), ready to merge into any WPF app's resources. Uses
+  the same conversion engine as the standalone `SvgResourceConverter` tool, so both apps
+  produce identical output. See [Export to XAML resource](#export-to-xaml-resource) below.
 
 ## Screenshots
 
@@ -31,6 +36,33 @@ Main window:
 Preview window (zoom & pan):
 
 ![SVG preview window](docs/images/Screenshot02.png)
+
+## Export to XAML resource
+
+Right-click any SVG in the preview list (or a multi-selection of several), or a folder in
+the tree, and choose **Export as XAML resource...** / **Export folder as XAML
+resource...**. A dialog lets you pick:
+
+- **Format** — `DrawingImage` (keeps the SVG's own colors; use as the `Source` of an
+  `<Image>`) or `Geometry`/`GeometryGroup` (no color, one shape per icon; use as the
+  `Data` of a `<Path>` with your own `Foreground`).
+- **Preserve full canvas size** — keeps every icon's `Geometry.Bounds` matching its
+  original SVG canvas, even when the drawn shape doesn't reach the edges (useful when
+  showing several icons together at a consistent size).
+- **Include subfolders** (folder export only) — recurse into subfolders before
+  converting.
+- **Output file** — where the combined `.xaml` resource dictionary is written.
+
+Clicking **Export** converts every selected file, shows per-file status (including a
+graceful skip - not a crash - for files that turn out to share the same resource key
+after sanitizing), and writes the result once at least one file converted successfully.
+The resource key is always exactly the SVG's file name (without extension).
+
+This reuses the conversion engine originally built for the standalone
+`SvgResourceConverter` app (`C:\DevOps\hnsoftwaredevelopment\SVGConverter\SvgResourceConverter\`) -
+see that project's README for a fuller discussion of SVG feature coverage and known
+limitations (filters, patterns/masks, and why `Geometry` mode isn't a good fit for pure
+outline/line-art icon sets).
 
 ## Tech stack
 

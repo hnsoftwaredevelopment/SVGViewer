@@ -26,6 +26,13 @@ public static class DirectoryScanner
         "Config.Msi"
     };
 
+    // Windows sets these on a cloud-sync placeholder (OneDrive/Dropbox/Google Drive
+    // "Files On-Demand") that has not been downloaded to this device yet. Neither has
+    // a named member in System.IO.FileAttributes, but it is still a plain int-backed
+    // flags enum underneath, so the raw bit values from the Win32 header work fine.
+    private const FileAttributes RecallOnOpen = (FileAttributes)0x00040000;
+    private const FileAttributes RecallOnDataAccess = (FileAttributes)0x00400000;
+
     /// <summary>
     /// Normalizes a folder path for comparison and enumeration.
     /// </summary>
@@ -81,6 +88,28 @@ public static class DirectoryScanner
         }
     }
 
+    /// <summary>
+    /// True when the file is a cloud-sync placeholder (OneDrive/Dropbox/Google Drive
+    /// "Files On-Demand") that has not been downloaded to this device yet - opening it
+    /// (e.g. to render a thumbnail) would trigger a download instead of reading local
+    /// data. False for an ordinary local file, including one that has already been
+    /// downloaded, and for a path that cannot be inspected.
+    /// </summary>
+    public static bool IsCloudPlaceholder(string filePath)
+    {
+        try
+        {
+            var attributes = File.GetAttributes(filePath);
+            return attributes.HasFlag(FileAttributes.Offline) ||
+                   attributes.HasFlag(RecallOnDataAccess) ||
+                   attributes.HasFlag(RecallOnOpen);
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
     /// <summary>Returns the full paths of the SVG files directly inside the folder.</summary>
     public static IReadOnlyList<string> GetSvgFiles(string path)
     {
@@ -97,9 +126,8 @@ public static class DirectoryScanner
     }
 
     /// <summary>
-    /// Returns readable sub-directories, skipping hidden/system folders,
-    /// reparse points (junctions and symlinks, which can cause cycles) and
-    /// well-known noise folders.
+    /// Returns readable sub-directories, skipping system folders, genuine
+    /// symlinks/junctions (which can cause cycles) and well-known noise folders.
     /// </summary>
     public static IReadOnlyList<DirectoryInfo> GetSubDirectories(string path)
     {
@@ -164,7 +192,14 @@ public static class DirectoryScanner
     {
         try
         {
-            if (directory.Attributes.HasFlag(FileAttributes.ReparsePoint))
+            // A genuine symlink or junction resolves to a link target and can point
+            // back into its own ancestry, so those are skipped to avoid infinite
+            // recursion. Cloud-sync placeholder folders (OneDrive/Dropbox/Google
+            // Drive "Files On-Demand") also carry the ReparsePoint attribute even
+            // though they are ordinary folders, not links - checking LinkTarget
+            // instead of the raw attribute tells the two apart, so a synced OneDrive
+            // tree is walked into instead of being silently treated as unreadable.
+            if (directory.LinkTarget is not null)
             {
                 return false;
             }

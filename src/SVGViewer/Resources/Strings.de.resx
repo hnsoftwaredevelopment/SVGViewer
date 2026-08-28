@@ -267,4 +267,130 @@
   <data name="LabelFileCount" xml:space="preserve">
     <value>{0} Dateien</value>
   </data>
+  <data name="ContextExportToXaml" xml:space="preserve">
+    <value>Als XAML-Ressource exportieren...</value>
+  </data>
+  <data name="ContextExportFolderToXaml" xml:space="preserve">
+    <value>Ordner als XAML-Ressource exportieren...</value>
+  </data>
+  <data name="ExportWindowTitle" xml:space="preserve">
+    <value>Nach XAML-Ressource exportieren</value>
+  </data>
+  <data name="ExportSourceFilesFormat" xml:space="preserve">
+    <value>{0} SVG-Datei(en) ausgewählt</value>
+  </data>
+  <data name="ExportSourceFolderFormat" xml:space="preserve">
+    <value>{0} SVG-Datei(en) gefunden in {1}</value>
+  </data>
+  <data name="ExportFormatLabel" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="ExportFormatDrawingImage" xml:space="preserve">
+    <value>DrawingImage (mit Farbe)</value>
+  </data>
+  <data name="ExportFormatGeometry" xml:space="preserve">
+    <value>Geometry (einfarbig)</value>
+  </data>
+  <data name="ExportPreserveCanvasSize" xml:space="preserve">
+    <value>Vollständige Canvas-Größe beibehalten</value>
+  </data>
+  <data name="ExportIncludeSubfolders" xml:space="preserve">
+    <value>Unterordner einbeziehen</value>
+  </data>
+  <data name="ExportOutputLabel" xml:space="preserve">
+    <value>Ausgabedatei</value>
+  </data>
+  <data name="ExportBrowseButton" xml:space="preserve">
+    <value>Durchsuchen...</value>
+  </data>
+  <data name="ExportBrowseTitle" xml:space="preserve">
+    <value>Ausgabedatei wählen</value>
+  </data>
+  <data name="ExportButton" xml:space="preserve">
+    <value>Exportieren</value>
+  </data>
+  <data name="ExportOpenOutputFolderButton" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="ExportCloseButton" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="ExportColumnFile" xml:space="preserve">
+    <value>Datei</value>
+  </data>
+  <data name="ExportColumnKey" xml:space="preserve">
+    <value>Schlüssel</value>
+  </data>
+  <data name="ExportColumnStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ExportStatusReady" xml:space="preserve">
+    <value>Bereit zum Exportieren.</value>
+  </data>
+  <data name="ExportStatusOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportStatusNoFilesFound" xml:space="preserve">
+    <value>Keine (gültigen) SVG-Dateien zum Exportieren gefunden.</value>
+  </data>
+  <data name="ExportStatusSelectOutputFirst" xml:space="preserve">
+    <value>Bitte zuerst eine Ausgabedatei wählen.</value>
+  </data>
+  <data name="ExportStatusDuplicateKeyFormat" xml:space="preserve">
+    <value>Doppelter Ressourcenschlüssel '{0}' - diese Datei wurde übersprungen.</value>
+  </data>
+  <data name="ExportStatusSuccessFormat" xml:space="preserve">
+    <value>{0} Symbol(e) exportiert nach {1}.</value>
+  </data>
+  <data name="ExportErrorConversionFailedFormat" xml:space="preserve">
+    <value>Fehlgeschlagen: {0}</value>
+  </data>
+  <data name="ContextPreviewXaml" xml:space="preserve">
+    <value>Vorschau &amp; XAML…</value>
+  </data>
+  <data name="PreviewWindowTitleFormat" xml:space="preserve">
+    <value>Vorschau – {0}</value>
+  </data>
+  <data name="PreviewShowMonochrome" xml:space="preserve">
+    <value>Monochrom</value>
+  </data>
+  <data name="PreviewCodeLabel" xml:space="preserve">
+    <value>Code:</value>
+  </data>
+  <data name="PreviewCodeSvg" xml:space="preserve">
+    <value>SVG</value>
+  </data>
+  <data name="PreviewCodeDrawingImage" xml:space="preserve">
+    <value>DrawingImage (Farbe)</value>
+  </data>
+  <data name="PreviewCodeGeometry" xml:space="preserve">
+    <value>Geometry (monochrom)</value>
+  </data>
+  <data name="PreviewCopyCode" xml:space="preserve">
+    <value>Code kopieren</value>
+  </data>
+  <data name="PreviewConverting" xml:space="preserve">
+    <value>Wird umgewandelt…</value>
+  </data>
+  <data name="ExportFormatDrawingBrush" xml:space="preserve">
+    <value>DrawingBrush (Füllung/Hintergrund)</value>
+  </data>
+  <data name="PreviewCodeDrawingBrush" xml:space="preserve">
+    <value>DrawingBrush</value>
+  </data>
+  <data name="CloudPlaceholderTooltip" xml:space="preserve">
+    <value>Diese Datei befindet sich nur in OneDrive/der Cloud und wurde noch nicht lokal heruntergeladen.</value>
+  </data>
+  <data name="ButtonDownloadCloudFiles" xml:space="preserve">
+    <value>Clouddateien für den ausgewählten Ordner herunterladen</value>
+  </data>
+  <data name="StatusDownloadingCloudFilesFormat" xml:space="preserve">
+    <value>Clouddateien werden heruntergeladen... ({0}/{1})</value>
+  </data>
+  <data name="StatusCloudDownloadCompleteFormat" xml:space="preserve">
+    <value>{0} Clouddatei(en) lokal heruntergeladen.</value>
+  </data>
+  <data name="StatusCloudDownloadPartialFormat" xml:space="preserve">
+    <value>{0} von {1} Clouddateien heruntergeladen; der Rest ist fehlgeschlagen (möglicherweise offline).</value>
+  </data>
 </root>

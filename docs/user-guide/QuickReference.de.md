@@ -31,6 +31,19 @@ Laufwerk schnell. Die App ist bewusst einfach gehalten; diese Übersicht genügt
   wandert in den Papierkorb, mit Bestätigung.
 - **Neuer Ordner** — **Rechtsklick** auf einen Ordner im Baum und *Neuer Ordner*
   wählen.
+- **Nach XAML konvertieren** — **Rechtsklick** auf eine SVG (oder eine Mehrfachauswahl)
+  → *Nach XAML exportieren*, um daraus ein `ResourceDictionary` für eine C#/WPF-
+  Ressourcenbibliothek zu erstellen. Wähle eine von drei Varianten:
+    - **DrawingImage (Farbe)** — behält die Farben; als `Source` eines `<Image>` verwenden.
+    - **Geometry (monochrom)** — eine einzelne, farblose Vollform; als `Data` eines
+      `<Path>` mit eigenem `Fill`/`Foreground` verwenden, ideal zum Umfärben mit dem Thema.
+    - **DrawingBrush (Füllung/Hintergrund)** — dieselbe farbige Zeichnung als *Brush*;
+      als `Background`, `Fill` oder `OpacityMask` auf jedem Element verwenden.
+  Mehrfarbige Icons (z. B. Flaggen) werden in Monochrom zu einer massiven Silhouette —
+  nimm dafür DrawingImage oder DrawingBrush.
+- **Vorschau & XAML** — **Rechtsklick → Vorschau & XAML…** zeigt das Icon in Farbe und
+  monochrom und den passenden Code (SVG, DrawingImage, Geometry oder DrawingBrush), mit
+  Kopierschaltfläche — so prüfst du eine Konvertierung ohne Export.
 - **Sprache** — wechsle zwischen Niederländisch, Englisch und Deutsch über die
   **Einstellungen** (⚙).
 - **Über** — Version und Infos findest du unter der **ℹ**-Schaltfläche.

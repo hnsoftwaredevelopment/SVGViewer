@@ -267,4 +267,130 @@
   <data name="LabelFileCount" xml:space="preserve">
     <value>{0} bestanden</value>
   </data>
+  <data name="ContextExportToXaml" xml:space="preserve">
+    <value>Exporteren als XAML-resource...</value>
+  </data>
+  <data name="ContextExportFolderToXaml" xml:space="preserve">
+    <value>Map exporteren als XAML-resource...</value>
+  </data>
+  <data name="ExportWindowTitle" xml:space="preserve">
+    <value>Exporteren naar XAML-resource</value>
+  </data>
+  <data name="ExportSourceFilesFormat" xml:space="preserve">
+    <value>{0} SVG-bestand(en) geselecteerd</value>
+  </data>
+  <data name="ExportSourceFolderFormat" xml:space="preserve">
+    <value>{0} SVG-bestand(en) gevonden in {1}</value>
+  </data>
+  <data name="ExportFormatLabel" xml:space="preserve">
+    <value>Formaat</value>
+  </data>
+  <data name="ExportFormatDrawingImage" xml:space="preserve">
+    <value>DrawingImage (met kleur)</value>
+  </data>
+  <data name="ExportFormatGeometry" xml:space="preserve">
+    <value>Geometry (monochroom)</value>
+  </data>
+  <data name="ExportPreserveCanvasSize" xml:space="preserve">
+    <value>Volledige canvasgrootte behouden</value>
+  </data>
+  <data name="ExportIncludeSubfolders" xml:space="preserve">
+    <value>Submappen meenemen</value>
+  </data>
+  <data name="ExportOutputLabel" xml:space="preserve">
+    <value>Uitvoerbestand</value>
+  </data>
+  <data name="ExportBrowseButton" xml:space="preserve">
+    <value>Bladeren...</value>
+  </data>
+  <data name="ExportBrowseTitle" xml:space="preserve">
+    <value>Uitvoerbestand kiezen</value>
+  </data>
+  <data name="ExportButton" xml:space="preserve">
+    <value>Exporteren</value>
+  </data>
+  <data name="ExportOpenOutputFolderButton" xml:space="preserve">
+    <value>Map openen</value>
+  </data>
+  <data name="ExportCloseButton" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="ExportColumnFile" xml:space="preserve">
+    <value>Bestand</value>
+  </data>
+  <data name="ExportColumnKey" xml:space="preserve">
+    <value>Sleutel</value>
+  </data>
+  <data name="ExportColumnStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ExportStatusReady" xml:space="preserve">
+    <value>Klaar om te exporteren.</value>
+  </data>
+  <data name="ExportStatusOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportStatusNoFilesFound" xml:space="preserve">
+    <value>Geen (geldige) SVG-bestanden gevonden om te exporteren.</value>
+  </data>
+  <data name="ExportStatusSelectOutputFirst" xml:space="preserve">
+    <value>Kies eerst een uitvoerbestand.</value>
+  </data>
+  <data name="ExportStatusDuplicateKeyFormat" xml:space="preserve">
+    <value>Dubbele resource-key '{0}' - dit bestand is overgeslagen.</value>
+  </data>
+  <data name="ExportStatusSuccessFormat" xml:space="preserve">
+    <value>{0} icoon(en) geëxporteerd naar {1}.</value>
+  </data>
+  <data name="ExportErrorConversionFailedFormat" xml:space="preserve">
+    <value>Mislukt: {0}</value>
+  </data>
+  <data name="ContextPreviewXaml" xml:space="preserve">
+    <value>Voorbeeld &amp; XAML…</value>
+  </data>
+  <data name="PreviewWindowTitleFormat" xml:space="preserve">
+    <value>Voorbeeld – {0}</value>
+  </data>
+  <data name="PreviewShowMonochrome" xml:space="preserve">
+    <value>Monochroom</value>
+  </data>
+  <data name="PreviewCodeLabel" xml:space="preserve">
+    <value>Code:</value>
+  </data>
+  <data name="PreviewCodeSvg" xml:space="preserve">
+    <value>SVG</value>
+  </data>
+  <data name="PreviewCodeDrawingImage" xml:space="preserve">
+    <value>DrawingImage (kleur)</value>
+  </data>
+  <data name="PreviewCodeGeometry" xml:space="preserve">
+    <value>Geometry (monochroom)</value>
+  </data>
+  <data name="PreviewCopyCode" xml:space="preserve">
+    <value>Code kopiëren</value>
+  </data>
+  <data name="PreviewConverting" xml:space="preserve">
+    <value>Bezig met omzetten…</value>
+  </data>
+  <data name="ExportFormatDrawingBrush" xml:space="preserve">
+    <value>DrawingBrush (vulling/achtergrond)</value>
+  </data>
+  <data name="PreviewCodeDrawingBrush" xml:space="preserve">
+    <value>DrawingBrush</value>
+  </data>
+  <data name="CloudPlaceholderTooltip" xml:space="preserve">
+    <value>Dit bestand staat alleen in OneDrive/de cloud en is nog niet lokaal gedownload.</value>
+  </data>
+  <data name="ButtonDownloadCloudFiles" xml:space="preserve">
+    <value>Cloudbestanden downloaden voor de geselecteerde map</value>
+  </data>
+  <data name="StatusDownloadingCloudFilesFormat" xml:space="preserve">
+    <value>Cloudbestanden downloaden... ({0}/{1})</value>
+  </data>
+  <data name="StatusCloudDownloadCompleteFormat" xml:space="preserve">
+    <value>{0} cloudbestand(en) lokaal gedownload.</value>
+  </data>
+  <data name="StatusCloudDownloadPartialFormat" xml:space="preserve">
+    <value>{0} van {1} cloudbestanden gedownload; de rest is mislukt (mogelijk offline).</value>
+  </data>
 </root>

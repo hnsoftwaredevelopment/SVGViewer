@@ -38,6 +38,11 @@ public partial class App : Application
 
         var viewModel = new MainViewModel(settingsService, settings);
         var window = new MainWindow(viewModel, settingsService, settings);
+
+        // The splash is shown first, so without this it would remain the app's
+        // MainWindow (the first window instantiated). Dialogs use MainWindow as their
+        // owner, so it must point at the real window.
+        MainWindow = window;
         window.Show();
 
         // The splash stays on top for a moment, then closes to reveal the window.

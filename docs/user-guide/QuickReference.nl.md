@@ -28,5 +28,18 @@ openen. De app is bewust eenvoudig; dit overzicht volstaat.
 - **Hernoemen & verwijderen** — ook via **rechtsklik** op een SVG. Verwijderen gaat
   naar de prullenbak, met bevestiging.
 - **Nieuwe map** — **rechtsklik** op een map in de boom en kies *Nieuwe map*.
+- **Naar XAML converteren** — **rechtsklik** op een SVG (of een meervoudige selectie)
+  → *Exporteren naar XAML* om er een `ResourceDictionary` van te maken voor een
+  C#/WPF-resourcebibliotheek. Kies een van drie varianten:
+    - **DrawingImage (met kleur)** — behoudt de kleuren; gebruik als `Source` van een `<Image>`.
+    - **Geometry (monochroom)** — één effen vorm zonder kleur; gebruik als `Data` van een
+      `<Path>` met je eigen `Fill`/`Foreground`, ideaal om met je thema mee te kleuren.
+    - **DrawingBrush (vulling/achtergrond)** — dezelfde gekleurde tekening als een *brush*;
+      gebruik als `Background`, `Fill` of `OpacityMask` op elk element.
+  Meerkleurige iconen (bijv. vlaggen) worden in monochroom één massief silhouet — kies
+  daarvoor DrawingImage of DrawingBrush.
+- **Voorbeeld & XAML** — **rechtsklik → Voorbeeld & XAML…** toont het icoon in kleur én
+  monochroom en laat de bijbehorende code zien (SVG, DrawingImage, Geometry of
+  DrawingBrush), met een kopieerknop — zo controleer je een conversie zonder te exporteren.
 - **Taal** — wissel tussen Nederlands, Engels en Duits via **Instellingen** (⚙).
 - **Over** — versie en informatie vind je onder de **ℹ**-knop.

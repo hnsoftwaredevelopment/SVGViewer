@@ -23,6 +23,7 @@ public partial class SvgFileViewModel : ObservableObject
         FileName = file.Name;
         SizeInBytes = SafeLength(file);
         LastModified = SafeLastWrite(file);
+        _isCloudPlaceholder = DirectoryScanner.IsCloudPlaceholder(FullPath);
     }
 
     public string FullPath { get; }
@@ -53,11 +54,24 @@ public partial class SvgFileViewModel : ObservableObject
     private bool _renderFailed;
 
     /// <summary>
+    /// True when the file is a not-yet-downloaded cloud placeholder (OneDrive/Dropbox/
+    /// Google Drive "Files On-Demand"). While true, <see cref="LoadThumbnailAsync"/>
+    /// deliberately does not render a thumbnail - opening the file would silently
+    /// trigger a download instead of a quick local read, which does not scale to a
+    /// folder with many unhydrated files. The preview shows a cloud icon instead; see
+    /// <see cref="RefreshCloudStatusAsync"/> for how the real thumbnail replaces it.
+    /// </summary>
+    [ObservableProperty]
+    private bool _isCloudPlaceholder;
+
+    /// <summary>
     /// Renders the thumbnail once. Safe to call repeatedly; later calls are no-ops.
+    /// Does nothing for a cloud placeholder - call <see cref="RefreshCloudStatusAsync"/>
+    /// after the file has been downloaded to pick the thumbnail up.
     /// </summary>
     public async Task LoadThumbnailAsync(CancellationToken cancellationToken = default)
     {
-        if (Thumbnail is not null || RenderFailed)
+        if (Thumbnail is not null || RenderFailed || IsCloudPlaceholder)
         {
             return;
         }
@@ -84,6 +98,21 @@ public partial class SvgFileViewModel : ObservableObject
         finally
         {
             IsLoadingThumbnail = false;
+        }
+    }
+
+    /// <summary>
+    /// Re-checks the cloud-placeholder status (e.g. after downloading it) and, once
+    /// the file has become locally available, loads its thumbnail.
+    /// </summary>
+    public async Task RefreshCloudStatusAsync(CancellationToken cancellationToken = default)
+    {
+        var wasPlaceholder = IsCloudPlaceholder;
+        IsCloudPlaceholder = DirectoryScanner.IsCloudPlaceholder(FullPath);
+
+        if (wasPlaceholder && !IsCloudPlaceholder)
+        {
+            await LoadThumbnailAsync(cancellationToken).ConfigureAwait(true);
         }
     }
 

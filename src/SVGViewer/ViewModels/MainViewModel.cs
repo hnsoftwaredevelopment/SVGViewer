@@ -27,6 +27,7 @@ public partial class MainViewModel : ObservableObject
     private readonly INewFolderDialog _newFolderDialog;
     private readonly IFileClipboard _clipboard;
     private readonly IConflictResolver _conflictResolver;
+    private readonly IExportDialogService _exportDialog;
     private readonly AppSettings _settings;
 
     private CancellationTokenSource? _scanCancellation;
@@ -63,7 +64,8 @@ public partial class MainViewModel : ObservableObject
         INewFolderDialog? newFolderDialog = null,
         IFileClipboard? clipboard = null,
         IConflictResolver? conflictResolver = null,
-        ScanIndexCacheService? persistentScanCache = null)
+        ScanIndexCacheService? persistentScanCache = null,
+        IExportDialogService? exportDialog = null)
     {
         _settingsService = settingsService;
         _persistentScanCache = persistentScanCache ?? new ScanIndexCacheService();
@@ -76,6 +78,7 @@ public partial class MainViewModel : ObservableObject
         _newFolderDialog = newFolderDialog ?? new NewFolderDialog();
         _clipboard = clipboard ?? new WpfFileClipboard();
         _conflictResolver = conflictResolver ?? new ConflictResolver();
+        _exportDialog = exportDialog ?? new ExportDialogService();
 
         Drives = new ObservableCollection<DriveChoice>(LoadDrives());
         AddRestoredLocationIfAvailable(_settings.LastDrive);
@@ -210,6 +213,14 @@ public partial class MainViewModel : ObservableObject
     /// <summary>True when the selected folder contains at least one SVG file.</summary>
     public bool HasSvgFiles => SvgFiles.Count > 0;
 
+    /// <summary>
+    /// True when the currently listed files include at least one cloud-only
+    /// placeholder (OneDrive/Dropbox/Google Drive "Files On-Demand") that has not
+    /// been downloaded to this device yet - drives whether the "download cloud
+    /// files" button is shown/enabled.
+    /// </summary>
+    public bool HasCloudFiles => SvgFiles.Any(f => f.IsCloudPlaceholder);
+
     /// <summary>True when a folder is selected but holds no SVG files.</summary>
     public bool ShowsEmptyFolderMessage => SelectedNode is not null && SvgFiles.Count == 0;
 
@@ -238,6 +249,9 @@ public partial class MainViewModel : ObservableObject
 
     [ObservableProperty]
     private bool _isScanning;
+
+    [ObservableProperty]
+    private bool _isDownloadingCloudFiles;
 
     [ObservableProperty]
     private string _selectedFolderInfo = string.Empty;
@@ -328,6 +342,70 @@ public partial class MainViewModel : ObservableObject
         ApplyFinalStatus();
     }
 
+    /// <summary>
+    /// Downloads every not-yet-local SVG file in the current folder from OneDrive/
+    /// Dropbox/etc. Scoped to the folder currently open in the preview pane (not the
+    /// whole scanned drive) so the user knows exactly what is about to be pulled down
+    /// before starting a potentially large, slow transfer.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanDownloadCloudFiles))]
+    private async Task DownloadCloudFiles()
+    {
+        var placeholders = SvgFiles.Where(f => f.IsCloudPlaceholder).ToList();
+        if (placeholders.Count == 0)
+        {
+            return;
+        }
+
+        IsDownloadingCloudFiles = true;
+        DownloadCloudFilesCommand.NotifyCanExecuteChanged();
+
+        var succeeded = 0;
+        try
+        {
+            for (var i = 0; i < placeholders.Count; i++)
+            {
+                var file = placeholders[i];
+                SetStatus("StatusDownloadingCloudFilesFormat", i + 1, placeholders.Count);
+
+                if (await Task.Run(() => TryHydrate(file.FullPath)).ConfigureAwait(true))
+                {
+                    succeeded++;
+                }
+
+                await file.RefreshCloudStatusAsync().ConfigureAwait(true);
+            }
+        }
+        finally
+        {
+            IsDownloadingCloudFiles = false;
+            OnPropertyChanged(nameof(HasCloudFiles));
+            DownloadCloudFilesCommand.NotifyCanExecuteChanged();
+        }
+
+        SetStatus(succeeded == placeholders.Count
+                ? "StatusCloudDownloadCompleteFormat"
+                : "StatusCloudDownloadPartialFormat",
+            succeeded, placeholders.Count);
+    }
+
+    private bool CanDownloadCloudFiles() => !IsDownloadingCloudFiles && HasCloudFiles;
+
+    /// <summary>Forces Windows/the sync client to fetch the real file content, turning a cloud placeholder into an ordinary local file.</summary>
+    private static bool TryHydrate(string path)
+    {
+        try
+        {
+            _ = File.ReadAllBytes(path);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Logger.Warn($"Could not download cloud file '{path}'.", ex);
+            return false;
+        }
+    }
+
     /// <summary>Opens the file in its associated application (e.g. Inkscape).</summary>
     [RelayCommand]
     private void OpenFile(SvgFileViewModel? file)
@@ -378,6 +456,40 @@ public partial class MainViewModel : ObservableObject
         {
             _clipboard.SetMove(paths);
         }
+    }
+
+    /// <summary>Exports the selected SVG file(s) to a XAML resource dictionary (DrawingImage or Geometry).</summary>
+    [RelayCommand]
+    private void ExportSvgToXaml(SvgFileViewModel? file)
+    {
+        var paths = PathsFor(file);
+        if (paths.Count > 0)
+        {
+            _exportDialog.ShowForFiles(paths);
+        }
+    }
+
+    /// <summary>Opens the preview window (colour/monochrome + SVG/XAML code) for one SVG.</summary>
+    [RelayCommand]
+    private void PreviewXaml(SvgFileViewModel? file)
+    {
+        if (file is not null)
+        {
+            _exportDialog.ShowPreview(file.FullPath);
+        }
+    }
+
+    /// <summary>Exports every SVG file in a folder (and, if chosen in the dialog, its subfolders) to a XAML resource dictionary.</summary>
+    [RelayCommand]
+    private void ExportFolderToXaml(DirectoryNodeViewModel? node)
+    {
+        var target = node ?? SelectedNode;
+        if (target is null || target.IsPlaceholder || string.IsNullOrEmpty(target.FullPath))
+        {
+            return;
+        }
+
+        _exportDialog.ShowForFolder(target.FullPath);
     }
 
     /// <summary>Pastes the clipboard file(s) into the given (or selected) folder.</summary>
@@ -1162,6 +1274,8 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(HasSvgFiles));
         OnPropertyChanged(nameof(ShowsEmptyFolderMessage));
         OnPropertyChanged(nameof(ShowsNoSelectionMessage));
+        OnPropertyChanged(nameof(HasCloudFiles));
+        DownloadCloudFilesCommand.NotifyCanExecuteChanged();
     }
 
     private void UpdateSelectedFolderInfo()
