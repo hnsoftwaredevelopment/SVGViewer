@@ -12,6 +12,11 @@
     Height="720"
     WindowStartupLocation="CenterScreen">
 
+    <Window.InputBindings>
+        <!--  No CommandParameter: RefreshFolder falls back to the selected folder.  -->
+        <KeyBinding Command="{Binding RefreshFolderCommand}" Key="F5" />
+    </Window.InputBindings>
+
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
         <conv:EnumToBooleanConverter x:Key="EnumToBool" />
@@ -78,6 +83,11 @@
                 Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}">
                 <StackPanel.ContextMenu>
                     <ContextMenu>
+                        <MenuItem
+                            Command="{Binding PlacementTarget.Tag.RefreshFolderCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                            CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                            Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[ContextRefreshFolder]}" />
+                        <Separator />
                         <MenuItem
                             Command="{Binding PlacementTarget.Tag.NewFolderCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                             CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
