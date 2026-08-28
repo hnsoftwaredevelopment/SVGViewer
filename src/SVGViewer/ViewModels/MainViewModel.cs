@@ -406,6 +406,33 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
+    /// <summary>
+    /// Re-reads one folder's SVG files from disk without rescanning the rest of the
+    /// drive: updates its count badge/marking and its list of sub-folders, and - when
+    /// it is the folder currently open in the preview pane - reloads the file list
+    /// (and thumbnails) too, so a file just added or removed on disk shows up right
+    /// away. Bound to F5 and to the folder's context menu; defaults to the selected
+    /// folder when triggered without a specific node (e.g. from the keyboard).
+    /// </summary>
+    [RelayCommand]
+    private async Task RefreshFolder(DirectoryNodeViewModel? node)
+    {
+        var target = node ?? SelectedNode;
+        if (target is null || target.IsPlaceholder || string.IsNullOrEmpty(target.FullPath))
+        {
+            return;
+        }
+
+        RefreshFolderMarking(target.FullPath, target);
+        target.ReloadChildren();
+
+        if (ReferenceEquals(target, SelectedNode))
+        {
+            await LoadPreviewAsync(target);
+            UpdateSelectedFolderInfo();
+        }
+    }
+
     /// <summary>Opens the file in its associated application (e.g. Inkscape).</summary>
     [RelayCommand]
     private void OpenFile(SvgFileViewModel? file)

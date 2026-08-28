@@ -273,6 +273,9 @@
   <data name="ContextExportFolderToXaml" xml:space="preserve">
     <value>Map exporteren als XAML-resource...</value>
   </data>
+  <data name="ContextRefreshFolder" xml:space="preserve">
+    <value>Vernieuwen</value>
+  </data>
   <data name="ExportWindowTitle" xml:space="preserve">
     <value>Exporteren naar XAML-resource</value>
   </data>

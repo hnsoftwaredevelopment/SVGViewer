@@ -1,0 +1,32 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="TextForeground" Color="#57606A" />
+    <SolidColorBrush x:Key="StatusbarSelectedFolderTextForeground" Color="#29206A" />
+    <SolidColorBrush x:Key="LeadsToSvgTextForeground" Color="#00BFFF" />
+    <SolidColorBrush x:Key="ContainsSvgTextForeground" Color="#6495ED" />
+    
+    <SolidColorBrush x:Key="SvgInCloud" Color="#1F6FEB" />
+    
+    <SolidColorBrush x:Key="RadioButtonBrush" Color="#57606A" />
+    <SolidColorBrush x:Key="RadioButtonAccentBrush" Color="#1F6FEB" />
+    <SolidColorBrush x:Key="RadioButtonMouseOverBackground" Color="#EAEEF2" />
+    <SolidColorBrush x:Key="RadioButtonCheckedBackground" Color="#DCE6F7" />
+    
+    <SolidColorBrush x:Key="ButtonBrush" Color="#57606A" />
+    <SolidColorBrush x:Key="ButtonAccentBrush" Color="#1F6FEB" />
+    <SolidColorBrush x:Key="ButtonMouseOverBackground" Color="#EAEEF2" />
+    <SolidColorBrush x:Key="ButtonPressedBackground" Color="#DCE6F7" />
+    
+    <SolidColorBrush x:Key="SvgIconBrush" Color="#FF032F73" />
+    
+    <SolidColorBrush x:Key="ToolbarIconsBrush" Color="#FF032F73" />
+    <SolidColorBrush x:Key="ToolbarItemsBrush" Color="Black" />
+
+    <SolidColorBrush x:Key="BorderBackground" Color="#F6F8FA"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="#D8DEE4"/>
+
+
+    <SolidColorBrush x:Key="BadgeBackgroundBrush" Color="#E3EDFD" />
+
+</ResourceDictionary>

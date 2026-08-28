@@ -16,76 +16,6 @@
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
         <conv:EnumToBooleanConverter x:Key="EnumToBool" />
 
-        <SolidColorBrush x:Key="SvgAccentBrush" Color="#1F6FEB" />
-        <SolidColorBrush x:Key="BadgeBackgroundBrush" Color="#E3EDFD" />
-
-        <!--  Explorer-style view-size toggle (flat button; highlighted when active).  -->
-        <Style x:Key="ViewToggle" TargetType="RadioButton">
-            <Setter Property="Width" Value="32" />
-            <Setter Property="Height" Value="26" />
-            <Setter Property="Foreground" Value="#57606A" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="RadioButton">
-                        <Border
-                            x:Name="bd"
-                            Background="Transparent"
-                            CornerRadius="4">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#EAEEF2" />
-                            </Trigger>
-                            <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#DCE6F7" />
-                                <Setter Property="Foreground" Value="{StaticResource SvgAccentBrush}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!--  Flat icon button for the toolbar.  -->
-        <Style x:Key="ToolIconButton" TargetType="Button">
-            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
-            <Setter Property="FontSize" Value="16" />
-            <Setter Property="Foreground" Value="#57606A" />
-            <Setter Property="Width" Value="32" />
-            <Setter Property="Height" Value="28" />
-            <Setter Property="Margin" Value="0,0,4,0" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border
-                            x:Name="bd"
-                            Background="Transparent"
-                            CornerRadius="4">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#EAEEF2" />
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#DCE6F7" />
-                                <Setter Property="Foreground" Value="{StaticResource SvgAccentBrush}" />
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Opacity" Value="0.4" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!--
-        Shared right-click menu for an SVG item (thumbnail or list row).
-        PlacementTarget.Tag holds the MainViewModel; PlacementTarget's
-        DataContext is the SvgFileViewModel used as command parameter.
-        -->
         <ContextMenu x:Key="SvgItemContextMenu" x:Shared="False">
             <MenuItem
                 Command="{Binding PlacementTarget.Tag.OpenFileCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
@@ -129,10 +59,6 @@
                 Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[ContextDelete]}" />
         </ContextMenu>
 
-        <!--
-        Shared by the preview background and both preview controls. The latter
-        own empty-space clicks whenever files are visible.
-        -->
         <ContextMenu x:Key="PreviewPasteContextMenu" x:Shared="False">
             <MenuItem Command="{Binding PlacementTarget.DataContext.PasteIntoFolderCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[ContextPaste]}" />
         </ContextMenu>
@@ -179,12 +105,12 @@
                             <Style.Triggers>
                                 <!--  Leads to SVGs: blue, normal weight, no count.  -->
                                 <DataTrigger Binding="{Binding IsAncestorOfSvg}" Value="True">
-                                    <Setter Property="Foreground" Value="{StaticResource SvgAccentBrush}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource LeadsToSvgTextForeground}" />
                                 </DataTrigger>
                                 <!--  Directly contains SVGs: blue and bold.  -->
                                 <DataTrigger Binding="{Binding HasSvgFiles}" Value="True">
                                     <Setter Property="FontWeight" Value="SemiBold" />
-                                    <Setter Property="Foreground" Value="{StaticResource SvgAccentBrush}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource  ContainsSvgTextForeground}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -201,7 +127,7 @@
                     <TextBlock
                         VerticalAlignment="Center"
                         FontSize="11"
-                        Foreground="{StaticResource SvgAccentBrush}"
+                        Foreground="{StaticResource TextForeground}"
                         Text="{Binding SvgFileCount}" />
                 </Border>
             </StackPanel>
@@ -214,64 +140,53 @@
             <!--  ============ Toolbar ============  -->
             <Border
                 Padding="10,8"
-                Background="#F6F8FA"
-                BorderBrush="#D8DEE4"
+                Background="{DynamicResource BorderBackground}"
+                BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="0,0,0,1"
                 DockPanel.Dock="Top">
                 <WrapPanel Orientation="Horizontal">
 
-                    <Path
-                        Width="24"
-                        Height="24"
-                        Data="{StaticResource DrivesIcon}"
-                        Fill="{DynamicResource SvgAccentBrush}"
-                        Stretch="Uniform" />
+                    <Path Data="{StaticResource DrivesIcon}" Style="{DynamicResource ToolbarItemIcon}" />
+
                     <ComboBox
                         Width="250"
-                        Margin="0,0,4,0"
+                        Height="24"
+                        VerticalContentAlignment="Center"
                         DisplayMemberPath="DisplayName"
                         ItemsSource="{Binding Drives}"
                         SelectedItem="{Binding SelectedDrive}" />
 
+                    <Separator Style="{StaticResource ToolbarSeperator}" />
+
                     <Button
-                        Margin="0,0,18,0"
+                        Margin="10,0,10,0"
                         AutomationProperties.Name="{Binding Source={x:Static loc:Loc.Instance}, Path=[ButtonSelectFolder]}"
                         Click="SelectFolder_Click"
                         Style="{StaticResource ToolIconButton}"
                         ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[ButtonSelectFolder]}">
 
-                        <Path
-                            Width="24"
-                            Height="24"
-                            Data="{StaticResource FolderSearchIcon}"
-                            Fill="{DynamicResource SvgAccentBrush}"
-                            Stretch="Uniform" />
+                        <Path Data="{StaticResource FolderSearchIcon}" Style="{StaticResource ToolbarIcon}" />
                     </Button>
 
-                    <Path
-                        Width="24"
-                        Height="24"
-                        Data="{StaticResource FilterIcon}"
-                        Fill="{DynamicResource SvgAccentBrush}"
-                        Stretch="Uniform" />
+                    <Separator Style="{StaticResource ToolbarSeperator}" />
+
+                    <Path Data="{StaticResource FilterIcon}" Style="{DynamicResource ToolbarItemIcon}" />
+
                     <ComboBox
                         Width="200"
-                        Margin="0,0,18,0"
+                        Height="24"
+                        VerticalContentAlignment="Center"
                         DisplayMemberPath="DisplayName"
                         ItemsSource="{Binding FilterChoices}"
                         SelectedItem="{Binding SelectedFilter}" />
 
-                    <Path
-                        Width="24"
-                        Height="24"
-                        Data="{StaticResource ViewIcon}"
-                        Fill="{DynamicResource SvgAccentBrush}"
-                        Stretch="Uniform" />
+                    <Separator Style="{StaticResource ToolbarSeperator}" />
+
+                    <Path Data="{StaticResource ViewIcon}" Style="{DynamicResource ToolbarItemIcon}" />
                     <Border
-                        Margin="0,0,18,0"
                         Padding="2"
                         VerticalAlignment="Center"
-                        BorderBrush="#D8DEE4"
+                        BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="1"
                         CornerRadius="5">
                         <StackPanel Orientation="Horizontal">
@@ -280,63 +195,51 @@
                                 IsChecked="{Binding PreviewSize, Converter={StaticResource EnumToBool}, ConverterParameter={x:Static models:PreviewSize.Large}}"
                                 Style="{StaticResource ViewToggle}"
                                 ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[SizeLarge]}">
-                                <Path
-                                    Width="16"
-                                    Height="16"
-                                    Data="{StaticResource LargeViewRadiobutton}"
-                                    Fill="{DynamicResource SvgAccentBrush}"
-                                    Stretch="Uniform" />
+                                <Path Data="{StaticResource LargeViewRadiobutton}" Style="{DynamicResource RadioButtonIcon}" />
                             </RadioButton>
+
                             <RadioButton
                                 GroupName="ViewSize"
                                 IsChecked="{Binding PreviewSize, Converter={StaticResource EnumToBool}, ConverterParameter={x:Static models:PreviewSize.Medium}}"
                                 Style="{StaticResource ViewToggle}"
                                 ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[SizeMedium]}">
-                                <Path
-                                    Width="16"
-                                    Height="16"
-                                    Data="{StaticResource MediumViewRadiobutton}"
-                                    Fill="{DynamicResource SvgAccentBrush}"
-                                    Stretch="Uniform" />
+                                <Path Data="{StaticResource MediumViewRadiobutton}" Style="{DynamicResource RadioButtonIcon}" />
                             </RadioButton>
+
                             <RadioButton
                                 GroupName="ViewSize"
                                 IsChecked="{Binding PreviewSize, Converter={StaticResource EnumToBool}, ConverterParameter={x:Static models:PreviewSize.Small}}"
                                 Style="{StaticResource ViewToggle}"
                                 ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[SizeSmall]}">
-                                <Path
-                                    Width="16"
-                                    Height="16"
-                                    Data="{StaticResource SmallViewRadiobutton}"
-                                    Fill="{DynamicResource SvgAccentBrush}"
-                                    Stretch="Uniform" />
+                                <Path Data="{StaticResource SmallViewRadiobutton}" Style="{DynamicResource RadioButtonIcon}" />
                             </RadioButton>
+
+                            <RadioButton
+                                GroupName="ViewSize"
+                                IsChecked="{Binding PreviewSize, Converter={StaticResource EnumToBool}, ConverterParameter={x:Static models:PreviewSize.Small}}"
+                                Style="{StaticResource ViewToggle}"
+                                ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[SizeSmall]}">
+                                <Path Data="{StaticResource SmallViewRadiobutton}" Style="{DynamicResource RadioButtonIcon}" />
+                            </RadioButton>
+
                             <RadioButton
                                 GroupName="ViewSize"
                                 IsChecked="{Binding PreviewSize, Converter={StaticResource EnumToBool}, ConverterParameter={x:Static models:PreviewSize.DetailsOnly}}"
                                 Style="{StaticResource ViewToggle}"
                                 ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[SizeDetailsOnly]}">
-                                <Path
-                                    Width="16"
-                                    Height="16"
-                                    Data="{StaticResource ListViewRadiobutton}"
-                                    Fill="{DynamicResource SvgAccentBrush}"
-                                    Stretch="Uniform" />
+                                <Path Data="{StaticResource ListViewRadiobutton}" Style="{DynamicResource RadioButtonIcon}" />
                             </RadioButton>
                         </StackPanel>
                     </Border>
+
+                    <Separator Style="{StaticResource ToolbarSeperator}" />
 
                     <Button
                         Command="{Binding RefreshCommand}"
                         Style="{StaticResource ToolIconButton}"
                         ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[ButtonRefresh]}">
 
-                        <Path
-                            Width="24"
-                            Height="24"
-                            Data="{StaticResource RenewIcon}"
-                            Fill="{DynamicResource SvgAccentBrush}"
-                            Stretch="Uniform" />
+                        <Path Data="{StaticResource RenewIcon}" Style="{DynamicResource ToolbarIcon}" />
                     </Button>
 
                     <Button
@@ -345,68 +248,45 @@
                         ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[ButtonCancel]}"
                         Visibility="{Binding IsScanning, Converter={StaticResource BoolToVisibility}}">
 
-                        <Path
-                            Width="24"
-                            Height="24"
-                            Data="{StaticResource CancelIcon}"
-                            Fill="{DynamicResource SvgAccentBrush}"
-                            Stretch="Uniform" />
+                        <Path Data="{StaticResource CancelIcon}" Style="{DynamicResource ToolbarIcon}" />
                     </Button>
 
                     <Button
-                        Margin="0,0,10,0"
+                        Margin="0,0,3,0"
                         AutomationProperties.Name="{Binding Source={x:Static loc:Loc.Instance}, Path=[ButtonDownloadCloudFiles]}"
                         Command="{Binding DownloadCloudFilesCommand}"
                         Style="{StaticResource ToolIconButton}"
                         ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[ButtonDownloadCloudFiles]}"
                         Visibility="{Binding HasCloudFiles, Converter={StaticResource BoolToVisibility}}">
 
-                        <Path
-                            Width="24"
-                            Height="24"
-                            Data="{StaticResource CloudDownloadIcon}"
-                            Fill="{DynamicResource SvgAccentBrush}"
-                            Stretch="Uniform" />
+                        <Path Data="{StaticResource CloudDownloadIcon}" Style="{DynamicResource ToolbarIcon}" />
                     </Button>
 
                     <Button
-                        Margin="0,0,10,0"
-                        Click="Settings_Click"
-                        Style="{StaticResource ToolIconButton}"
-                        ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[SettingsTitle]}">
-
-                        <Path
-                            Width="24"
-                            Height="24"
-                            Data="{StaticResource SettingsIcon}"
-                            Fill="{DynamicResource SvgAccentBrush}"
-                            Stretch="Uniform" />
-                    </Button>
-
-                    <Button
+                        Margin="0,0,3,0"
                         Click="Help_Click"
                         Style="{StaticResource ToolIconButton}"
                         ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[ButtonHelp]}">
 
-                        <Path
-                            Width="24"
-                            Height="24"
-                            Data="{StaticResource HelpIcon}"
-                            Fill="{DynamicResource SvgAccentBrush}"
-                            Stretch="Uniform" />
+                        <Path Data="{StaticResource HelpIcon}" Style="{DynamicResource ToolbarIcon}" />
                     </Button>
 
                     <Button
+                        Margin="0,0,3,0"
                         Click="About_Click"
                         Style="{StaticResource ToolIconButton}"
                         ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[AboutTitle]}">
 
-                        <Path
-                            Width="24"
-                            Height="24"
-                            Data="{StaticResource AboutIcon}"
-                            Fill="{DynamicResource SvgAccentBrush}"
-                            Stretch="Uniform" />
+                        <Path Data="{StaticResource AboutIcon}" Style="{DynamicResource ToolbarIcon}" />
+                    </Button>
+
+                    <Button
+                        Margin="0,0,3,0"
+                        Click="Settings_Click"
+                        Style="{StaticResource ToolIconButton}"
+                        ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[SettingsTitle]}">
+
+                        <Path Data="{StaticResource SettingsIcon}" Style="{DynamicResource ToolbarIcon}" />
                     </Button>
                 </WrapPanel>
             </Border>
@@ -414,8 +294,8 @@
             <!--  ============ Status bar ============  -->
             <Border
                 Padding="10,5"
-                Background="#F6F8FA"
-                BorderBrush="#D8DEE4"
+                Background="{DynamicResource BorderBackground}"
+                BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="0,1,0,0"
                 DockPanel.Dock="Bottom">
                 <Grid>
@@ -433,14 +313,14 @@
                             Visibility="{Binding IsScanning, Converter={StaticResource BoolToVisibility}}" />
                         <TextBlock
                             VerticalAlignment="Center"
-                            Foreground="#57606A"
+                            Foreground="{DynamicResource TextForeground}"
                             Text="{Binding StatusText}" />
                     </StackPanel>
 
                     <TextBlock
                         Grid.Column="1"
                         VerticalAlignment="Center"
-                        Foreground="#57606A"
+                        Foreground="{DynamicResource StatusbarSelectedFolderTextForeground}"
                         Text="{Binding SelectedNode.FullPath}" />
                 </Grid>
             </Border>
@@ -589,7 +469,7 @@
                                                 VerticalAlignment="Center"
                                                 FontFamily="Segoe MDL2 Assets"
                                                 FontSize="22"
-                                                Foreground="#57606A"
+                                                Foreground="{DynamicResource SvgInCloud}"
                                                 Text="&#xE753;"
                                                 ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[CloudPlaceholderTooltip]}"
                                                 Visibility="{Binding IsCloudPlaceholder, Converter={StaticResource BoolToVisibility}}" />

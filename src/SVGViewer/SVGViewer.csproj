@@ -18,8 +18,9 @@
     <ApplicationIcon Condition="Exists('Assets\appicon.ico')">Assets\appicon.ico</ApplicationIcon>
 
     <!-- Version (YYYY.M.D.build). Managed in Visual Studio; shown in the About dialog. -->
-    <AssemblyVersion>2026.8.28.1</AssemblyVersion>
-    <FileVersion>2026.8.28.1</FileVersion>
+    <AssemblyVersion>2026.8.28.14</AssemblyVersion>
+    <FileVersion>2026.8.28.14</FileVersion>
+    <BaseOutputPath>..\..\Builds</BaseOutputPath>
   </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)' == 'Release'">

@@ -273,6 +273,9 @@
   <data name="ContextExportFolderToXaml" xml:space="preserve">
     <value>Ordner als XAML-Ressource exportieren...</value>
   </data>
+  <data name="ContextRefreshFolder" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
   <data name="ExportWindowTitle" xml:space="preserve">
     <value>Nach XAML-Ressource exportieren</value>
   </data>
